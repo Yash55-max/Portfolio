@@ -5,10 +5,12 @@
 Canonical URL: https://yashwanthponnam.dpdns.org/
 Contact: yashwanthponnam55@gmail.com
 GitHub: https://github.com/Yash55-max
-LinkedIn: https://www.linkedin.com/in/yashwanth-ponnam-a97921256/
+LinkedIn: https://www.linkedin.com/in/yashwanth-ponnam/
+Resume (View): https://drive.google.com/file/d/1w-zXIcoHuloWUqF7s9AlmwfiL5UpvaQD/view?usp=sharing
+Resume (Download): https://drive.google.com/uc?export=download&id=1w-zXIcoHuloWUqF7s9AlmwfiL5UpvaQD
 
 ## Key Pages
-- [Home & Engineering Portfolio](https://yashwanthponnam.dpdns.org/index.html)
+- [Home & Engineering Portfolio](https://yashwanthponnam.dpdns.org/)
 - [Markdown Profile Summary](https://yashwanthponnam.dpdns.org/index.md)
 - [Freelance & Consulting](https://yashwanthponnam.dpdns.org/freelance.html)
 - [Privacy Policy](https://yashwanthponnam.dpdns.org/privacy.html)
