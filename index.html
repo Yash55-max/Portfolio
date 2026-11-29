@@ -4394,7 +4394,7 @@
           </div>
 
           <div class="contact-right">
-            <form class="contact-form" id="contactForm" action="mailto:yashwanthponnam55@gmail.com" method="post" enctype="text/plain">
+            <form class="contact-form" id="contactForm">
               <div>
                 <label for="senderName" class="field-label">Your Name / Organization</label>
                 <input type="text" id="senderName" name="name" class="field-input" placeholder="Name or organization" required>
@@ -4602,7 +4602,7 @@
   </div>
 
   <!-- ENGINEERING DOSSIER SLIDE-OVER DRAWER -->
-  <aside id="project-details-panel" class="project-drawer" role="dialog" aria-modal="true" aria-label="Project Case Study">
+  <div id="project-details-panel" class="project-drawer" role="dialog" aria-modal="true" aria-label="Project Case Study">
     <div class="drawer-head">
       <span style="font-family:var(--font-mono);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted-foreground);">Engineering Dossier</span>
       <button id="projectDrawerCloseBtn" type="button" class="icon-action-btn" aria-label="Close dossier">
@@ -4632,11 +4632,11 @@
         <a id="drawerActionRepo" href="#" target="_blank" rel="noopener noreferrer" class="eink-btn"><span>Source Code</span></a>
       </div>
     </div>
-  </aside>
+  </div>
 
   <!-- ASK AI ASSISTANT MODAL -->
   <div id="aiAssistantBackdrop" class="overlay-backdrop" aria-hidden="true"></div>
-  <aside id="aiAssistantModal" class="ai-modal" role="dialog" aria-modal="true" aria-label="Yashwanth's AI Assistant" hidden>
+  <div id="aiAssistantModal" class="ai-modal" role="dialog" aria-modal="true" aria-label="Yashwanth's AI Assistant" hidden>
     <div class="ai-modal-head">
       <div style="display:flex;align-items:center;gap:10px;">
         <picture style="display:contents;">
@@ -4676,7 +4676,7 @@
         <span id="aiRateLimitCounter">25/25 queries</span>
       </div>
     </div>
-  </aside>
+  </div>
 
   <script defer src="assets/yash_data.js"></script>
   <script>
