@@ -6,6 +6,7 @@
 **Website:** https://yashwanthponnam.dpdns.org/  
 **GitHub:** https://github.com/Yash55-max  
 **LinkedIn:** https://www.linkedin.com/in/yashwanth-ponnam/  
+**Resume:** [View PDF](https://drive.google.com/file/d/1w-zXIcoHuloWUqF7s9AlmwfiL5UpvaQD/view?usp=sharing) | [Download PDF](https://drive.google.com/uc?export=download&id=1w-zXIcoHuloWUqF7s9AlmwfiL5UpvaQD)  
 
 ## Summary
 DevOps & AI Systems Engineer building production-grade Kubernetes infrastructure on AWS EKS, declarative Terraform modules, automated GitOps CI/CD pipelines, and reliable local/agentic AI systems.
