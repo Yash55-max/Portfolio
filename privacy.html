@@ -5,160 +5,327 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Privacy Policy | Yashwanth Ponnam</title>
   <meta name="description" content="Privacy Policy for the personal portfolio and engineering dossiers of Yashwanth Ponnam.">
-  <meta name="theme-color" content="#0a0d14">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Yashwanth Ponnam">
+  <meta name="theme-color" content="#09090b">
   <link rel="canonical" href="https://yashwanthponnam.dpdns.org/privacy.html">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" href="favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 
-  <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&display=swap" rel="stylesheet">
+
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      document.documentElement.classList.toggle('dark', savedTheme === 'dark');
+    } catch (_) {}
+  </script>
 
   <style>
     :root {
-      --sc-canvas: #0a0d14;
-      --sc-surface: #101622;
-      --sc-surface-alt: #161e2e;
-      --sc-line: rgba(255, 255, 255, 0.08);
-      --sc-line-light: rgba(255, 255, 255, 0.14);
-      --sc-ink: #f0f4f8;
-      --sc-ink-soft: #9ca3af;
-      --sc-ink-muted: #94a3b8;
-      --sc-accent: #60a5fa;
-      --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --background: oklch(1 0 0);
+      --foreground: oklch(0.141 0.005 285.823);
+      --muted-foreground: oklch(0.45 0.016 285.938);
+      --accent: oklch(0.967 0.001 286.375);
+      --accent-muted: color-mix(in oklab, var(--accent) 55%, transparent);
+      --border: oklch(0.90 0.004 286.32);
+      --line: color-mix(in oklab, var(--border) 70%, var(--background));
+      --ring: oklch(0.705 0.015 286.067);
+      --surface: oklch(0.985 0 0);
+      --dimension: color-mix(in oklab, oklch(62% 0.015 286) 65%, var(--background));
+      --dimension-foreground: oklch(0.50 0.015 286);
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
     }
-    html[data-theme="light"] {
-      --sc-canvas: #f8fafc;
-      --sc-surface: #ffffff;
-      --sc-surface-alt: #f1f5f9;
-      --sc-line: rgba(0, 0, 0, 0.08);
-      --sc-line-light: rgba(0, 0, 0, 0.14);
-      --sc-ink: #0f172a;
-      --sc-ink-soft: #475569;
-      --sc-ink-muted: #64748b;
-      --sc-accent: #2563eb;
+
+    html[data-theme="dark"] {
+      --background: oklch(0.141 0.005 285.823);
+      --foreground: oklch(0.985 0 0);
+      --muted-foreground: oklch(0.725 0.015 286.067);
+      --accent: oklch(0.274 0.006 286.033);
+      --accent-muted: color-mix(in oklab, var(--accent) 28%, transparent);
+      --border: oklch(1 0 0 / 12%);
+      --line: color-mix(in oklab, oklch(0.274 0.006 286.033) 65%, var(--background));
+      --ring: oklch(0.552 0.016 285.938);
+      --surface: oklch(0.162 0.005 285.823);
+      --dimension: color-mix(in oklab, oklch(65% 0.015 286) 40%, var(--background));
+      --dimension-foreground: oklch(0.68 0.015 286);
     }
-    * { margin:0; padding:0; box-sizing:border-box; }
-    html { overflow-x: clip; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; scroll-behavior: smooth; }
     body {
-      background-color: var(--sc-canvas);
-      color: var(--sc-ink);
-      font-family: var(--font-body);
-      line-height: 1.6;
-      padding: 48px 20px 80px;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
     }
-    .privacy-container {
-      max-width: 680px;
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+    :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+
+    .screen-line-top, .screen-line-bottom { position: relative; }
+    .screen-line-top::before, .screen-line-bottom::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100vw;
+      height: 1px;
+      background: var(--line);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .screen-line-top::before { top: 0; }
+    .screen-line-bottom::after { bottom: 0; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in oklab, var(--background) 88%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding-top: 6px;
+    }
+    .header-inner {
+      max-width: 768px;
       margin: 0 auto;
+      height: 48px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
     }
-    .back-nav {
-      margin-bottom: 32px;
-    }
-    .back-nav a {
+    .brand-link { display: inline-flex; align-items: center; gap: 10px; color: var(--foreground); }
+    .brand-link svg { width: 30px; height: 20px; }
+    .brand-label { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted-foreground); }
+    .header-utils { display: flex; align-items: center; gap: 8px; }
+    .icon-action-btn {
+      width: 32px;
+      height: 32px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      color: var(--sc-accent);
-      text-decoration: none;
-      font-weight: 600;
-      transition: transform 0.2s ease;
+      justify-content: center;
+      border-radius: 6px;
+      color: var(--foreground);
+      transition: background 0.15s ease;
     }
-    .back-nav a:hover {
-      transform: translateX(-3px);
-    }
-    h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.4rem, 5vw, 3.2rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 8px;
-    }
-    .effective-date {
+    .icon-action-btn:hover { background: var(--accent-muted); }
+
+    .eink-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
       font-family: var(--font-mono);
-      color: var(--sc-ink-muted);
-      margin-bottom: 36px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--foreground);
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    h2 {
-      font-family: var(--font-display);
-      font-size: 1.6rem;
-      font-weight: 700;
-      margin-top: 32px;
-      margin-bottom: 12px;
-      color: var(--sc-ink);
+    .eink-btn:hover { background: var(--accent-muted); border-color: var(--ring); }
+
+    .frame-col {
+      max-width: 768px;
+      margin: 0 auto;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      position: relative;
     }
-    p {
-      color: var(--sc-ink-soft);
-      font-size: 1rem;
-      margin-bottom: 16px;
+    .dim-bar-top { position: relative; height: 24px; color: var(--dimension); user-select: none; }
+    .dim-ext-v { position: absolute; top: 0; bottom: 0; width: 1px; background: currentColor; }
+    .dim-line-h { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .dim-rule-seg { flex: 1; height: 1px; background: currentColor; }
+    .dim-val { padding: 0 6px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--dimension-foreground); }
+
+    .stripe-divider {
+      height: 32px;
+      width: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M-1 1l2-2M0 10l10-10M9 11l2-2' stroke='%2371717a' stroke-opacity='0.22' stroke-width='1'/%3E%3C/svg%3E");
     }
-    ul {
-      color: var(--sc-ink-soft);
-      font-size: 1rem;
-      padding-left: 20px;
-      margin-bottom: 20px;
+
+    .hero-block { padding: 28px 16px; }
+    .eyebrow-mono {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
     }
-    li {
-      margin-bottom: 8px;
+    .hero-h1 { font-size: 2.5rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 8px; }
+    .effective-date { font-family: var(--font-mono); font-size: 0.875rem; color: var(--muted-foreground); }
+
+    .policy-section { padding: 20px 16px; }
+    .policy-section + .policy-section { border-top: 1px solid var(--line); }
+    .policy-h2 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 10px; }
+    .policy-p { font-size: 1rem; color: var(--muted-foreground); line-height: 1.65; margin-bottom: 10px; }
+    .policy-ul { padding-left: 18px; color: var(--muted-foreground); font-size: 1rem; line-height: 1.65; }
+    .policy-ul li + li { margin-top: 8px; }
+    .policy-ul strong { color: var(--foreground); font-weight: 500; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--foreground);
     }
-    .footer-note {
-      margin-top: 48px;
-      padding-top: 24px;
-      border-top: 1px solid var(--sc-line);
-      color: var(--sc-ink-muted);
+
+    .site-footer-cad { max-width: 768px; margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+    .footer-cad-bar {
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
     }
-    :focus-visible {
-      outline: 2px solid var(--sc-accent);
-      outline-offset: 3px;
-    }
+    .link-underline { text-decoration: underline; text-underline-offset: 4px; }
+    .footer-cad-bar a { text-decoration: none; }
+    .footer-cad-bar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    @media (max-width: 680px) { .brand-label { display: none; } }
   </style>
 </head>
 <body>
-  <div class="privacy-container">
-    <div class="back-nav" style="display:flex; justify-content:space-between; align-items:center;">
-      <a href="index.html" style="color:var(--sc-ink); display:inline-flex; align-items:center;" aria-label="Yashwanth Ponnam home">
-        <svg width="26" height="20" viewBox="0 0 36 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <header class="site-header">
+    <div class="header-inner screen-line-top screen-line-bottom">
+      <a href="index.html" class="brand-link" aria-label="Return to Yashwanth Ponnam portfolio">
+        <svg viewBox="0 0 36 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M2 4H7V11H12V4H17V15H12V20H7V15H2V4Z" fill="currentColor"/>
           <path d="M21 4H34V14H26V20H21V4ZM26 8V10H29V8H26Z" fill="currentColor"/>
         </svg>
+        <span class="brand-label">Yashwanth Ponnam</span>
       </a>
-      <a href="/">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-        <span>Return to Portfolio</span>
-      </a>
+      <div class="header-utils">
+        <a href="index.html" class="eink-btn">&larr; Portfolio</a>
+        <a href="freelance.html" class="eink-btn">Freelance</a>
+        <button id="themeToggleBtn" type="button" class="icon-action-btn" aria-label="Toggle color theme" title="Toggle color theme">
+          <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="themeIconMoon" style="display:none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="frame-col">
+    <div class="dim-bar-top" aria-hidden="true">
+      <div class="dim-ext-v" style="left:-1px;"></div>
+      <div class="dim-ext-v" style="right:-1px;"></div>
+      <div class="dim-line-h">
+        <svg width="9" height="7" viewBox="0 0 9 7" fill="none" stroke="currentColor"><path d="M.5 3.5 8.5.5v6Z"/></svg>
+        <span class="dim-rule-seg"></span>
+        <span class="dim-val">768</span>
+        <span class="dim-rule-seg"></span>
+        <svg width="9" height="7" viewBox="0 0 9 7" fill="none" stroke="currentColor" style="transform:scaleX(-1)"><path d="M.5 3.5 8.5.5v6Z"/></svg>
+      </div>
     </div>
 
-    <header>
-      <h1>Privacy Policy</h1>
-      <p class="effective-date">Last Updated: 24 November 2026</p>
-    </header>
+    <section class="hero-block screen-line-top screen-line-bottom">
+      <span class="eyebrow-mono">Transparency &amp; Telemetry</span>
+      <h1 class="hero-h1">Privacy Policy</h1>
+      <p class="effective-date">Last Updated: 29 November 2026</p>
+    </section>
 
-    <main>
-      <h2>Overview</h2>
-      <p>This personal portfolio website (yashwanthponnam.dpdns.org) is maintained by Yashwanth Ponnam. It is designed to showcase engineering dossiers, cloud infrastructure architectures, and autonomous AI systems. I respect your privacy and adhere to minimal, transparent data practices.</p>
+    <div class="stripe-divider"></div>
 
-      <h2>Data Collection &amp; Telemetry</h2>
-      <p>This website does not run intrusive third-party advertising trackers, behavior profiling scripts, or monetization cookies. The only data processed includes:</p>
-      <ul>
-        <li><strong>Local Preferences:</strong> Your preferred visual theme (dark or light mode) is stored locally in your browser's <code>localStorage</code>. It is never transmitted to external servers.</li>
-        <li><strong>Direct Communications:</strong> When you submit an inquiry through the contact form, it opens your default email client to initiate direct communication. No messages or email addresses are stored on intermediary database servers.</li>
-        <li><strong>Public Telemetry:</strong> Public GitHub contribution activity is fetched client-side directly via GitHub APIs for visualization purposes.</li>
-      </ul>
+    <section class="panel screen-line-top screen-line-bottom" aria-label="Privacy details">
+      <div class="policy-section">
+        <h2 class="policy-h2">01 · Overview</h2>
+        <p class="policy-p">This personal portfolio website (<code>yashwanthponnam.dpdns.org</code>) is maintained by Yashwanth Ponnam to present engineering dossiers, cloud infrastructure architectures, documentation, and software systems. Zero behavioral ad trackers or monetization cookies are used.</p>
+      </div>
 
-      <h2>Third-Party Links</h2>
-      <p>This site contains links to external platforms such as GitHub, LinkedIn, and project repositories. I am not responsible for the privacy practices or contents of those external websites.</p>
+      <div class="policy-section">
+        <h2 class="policy-h2">02 · Data Storage &amp; Public Telemetry</h2>
+        <p class="policy-p">Only lightweight client-side preferences and public API reads are processed inside your browser:</p>
+        <ul class="policy-ul">
+          <li><strong>Local Preferences:</strong> Your selected visual theme (<code>theme</code>) and UI sound mute toggle (<code>yp_sfx_enabled</code>) stay strictly in <code>localStorage</code> and are never transmitted to any server.</li>
+          <li><strong>Session Cache:</strong> AI assistant query counts and temporary GitHub repository metadata cache in <code>sessionStorage</code> so repeated questions stay instant without extra requests.</li>
+          <li><strong>Direct Communications:</strong> Submitting the contact form opens your device's default email client (<code>mailto:</code>) directly with no intermediary database storing messages.</li>
+          <li><strong>Public GitHub Activity:</strong> Public repository metadata and contribution graph counts are fetched read-only from public GitHub APIs (<code>api.github.com</code> and <code>github-contributions-api.jogruber.de</code>).</li>
+        </ul>
+      </div>
 
-      <h2>Contact</h2>
-      <p>If you have any questions regarding this policy or my technical work, you can contact me directly at <a href="mailto:yashwanthponnam55@gmail.com" style="color:var(--sc-accent); text-decoration:underline;">yashwanthponnam55@gmail.com</a>.</p>
-    </main>
+      <div class="policy-section">
+        <h2 class="policy-h2">03 · Third-Party Links</h2>
+        <p class="policy-p">This portfolio links to external platforms such as GitHub, LinkedIn, Vercel, Firebase, Google Cloud Run, and the Microsoft Edge Add-ons Store. Those destinations operate under their own privacy policies.</p>
+      </div>
 
-    <footer class="footer-note">
-      <p>&copy; 2026 Yashwanth Ponnam. All rights reserved.</p>
-    </footer>
-  </div>
+      <div class="policy-section">
+        <h2 class="policy-h2">04 · Contact</h2>
+        <p class="policy-p">Questions about this policy or any published extension/documentation can be directed to <a href="mailto:yashwanthponnam55@gmail.com" class="link-underline">yashwanthponnam55@gmail.com</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer-cad">
+    <div class="footer-cad-bar screen-line-bottom">
+      <span>&copy; 2026 Yashwanth Ponnam</span>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="index.html">Portfolio</a>
+        <a href="freelance.html">Freelance</a>
+        <a href="https://github.com/Yash55-max" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SFX_CLICK = 'assets/mixkit-sci-fi-click-900.wav';
+    function playClickSfx() {
+      if (localStorage.getItem('yp_sfx_enabled') === 'false') return;
+      try { const a = new Audio(SFX_CLICK); a.volume = 0.28; a.play().catch(() => {}); } catch (_) {}
+    }
+
+    const themeBtn = document.getElementById('themeToggleBtn');
+    const sun = document.getElementById('themeIconSun');
+    const moon = document.getElementById('themeIconMoon');
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.toggle('dark', t === 'dark');
+      localStorage.setItem('theme', t);
+      sun.style.display = t === 'light' ? 'none' : 'block';
+      moon.style.display = t === 'light' ? 'block' : 'none';
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#ffffff' : '#09090b');
+    }
+    applyTheme(localStorage.getItem('theme') || 'dark');
+    themeBtn?.addEventListener('click', (e) => {
+      playClickSfx();
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!document.startViewTransition || reduced) { applyTheme(next); return; }
+      const x = e.clientX || window.innerWidth / 2;
+      const y = e.clientY || 30;
+      const endR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      const vt = document.startViewTransition(() => applyTheme(next));
+      vt.ready.then(() => {
+        document.documentElement.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endR}px at ${x}px ${y}px)`] },
+          { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+        );
+      }).catch(() => {});
+    });
+  </script>
 </body>
 </html>
