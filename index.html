@@ -108,10 +108,12 @@
   }
   </script>
 
-  <!-- Typography: DM Sans + JetBrains Mono + Newsreader Serif + Caveat Handwritten -->
+  <!-- Preload hero LCP image & non-blocking Typography (DM Sans + JetBrains Mono + Newsreader + Caveat) -->
+  <link rel="preload" as="image" imagesrcset="assets/hero-avatar-duo-160.webp 1x, assets/hero-avatar-duo.webp 2x" type="image/webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&display=swap"></noscript>
 
   <script>
     try {
@@ -2721,7 +2723,7 @@
       place-items: center;
       opacity: 1;
       visibility: visible;
-      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     html[data-theme="light"] #introLoader {
@@ -2731,7 +2733,7 @@
     #introLoader.is-exiting {
       opacity: 0;
       visibility: hidden;
-      transform: scale(1.025);
+      transform: scale(1.02);
       pointer-events: none;
     }
 
@@ -2746,11 +2748,23 @@
       justify-content: center;
     }
 
-    .intro-iso-svg {
+    .intro-iso-canvas {
       width: 220px;
       height: 210px;
-      overflow: visible;
+      display: block;
       cursor: pointer;
+    }
+
+    #systems,
+    #writing,
+    #skills,
+    #experience,
+    #education,
+    #projects,
+    #proof,
+    #recognition {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 650px;
     }
 
     .intro-skip-btn {
@@ -2801,10 +2815,7 @@
   <!-- 0. ISOMETRIC 4-BLOCK INTRO LOADER (Reveals portfolio after choreographed morph) -->
   <div id="introLoader" role="dialog" aria-label="Loading Yashwanth Ponnam portfolio">
     <div class="intro-stage">
-      <svg id="introIsoSvg" class="intro-iso-svg" viewBox="-115 -80 230 215" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <g id="introShadowLayer" opacity="0.16"></g>
-        <g id="introCubesLayer"></g>
-      </svg>
+      <canvas id="introIsoCanvas" class="intro-iso-canvas" width="220" height="210" aria-hidden="true"></canvas>
     </div>
     <button id="introSkipBtn" type="button" class="intro-skip-btn" aria-label="Skip intro animation">Skip &rarr;</button>
   </div>
@@ -2834,14 +2845,16 @@
 
       <div class="header-utils">
         <span class="sep-v sep-v-sm" aria-hidden="true"></span>
-        <button id="cmdPaletteTrigger" type="button" class="cmd-trigger-btn" aria-label="Open command menu">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <button id="cmdPaletteTrigger" type="button" class="cmd-trigger-btn" title="Open command menu">
+          <span class="sr-only">Open command menu </span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <span class="kbd-chip" id="cmdShortcutHint">Ctrl K</span>
         </button>
 
         <span class="sep-v sep-v-sm" aria-hidden="true"></span>
-        <a href="https://github.com/Yash55-max" target="_blank" rel="noopener noreferrer" class="gh-nav-btn" aria-label="GitHub repository stats" title="44 public repositories">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        <a href="https://github.com/Yash55-max" target="_blank" rel="noopener noreferrer" class="gh-nav-btn" title="44 public repositories">
+          <span class="sr-only">GitHub public repositories </span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
           <span id="ghHeaderMeta">44</span>
         </a>
 
@@ -2915,7 +2928,7 @@
             xmlns="http://www.w3.org/2000/svg"
             role="button"
             tabindex="0"
-            aria-label="Interactive YP isometric mark — follows cursor, click for spring key press and sound"
+            aria-label="30° Interactive YP isometric mark — follows cursor, click for spring key press and sound"
           >
             <defs>
               <pattern id="yp-face-pattern" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
@@ -2987,8 +3000,14 @@
         <div class="profile-avatar-col">
           <div class="avatar-shell-rail screen-line-top">
             <div class="avatar-box" id="heroAvatarBox" role="button" tabindex="0" title="Click to switch portrait" aria-label="Profile portrait — alternates automatically or click to toggle">
-              <img class="avatar-slide is-active" src="assets/hero-avatar-duo.jpg" alt="Illustrated monochrome portrait of Yashwanth Ponnam and companion" width="160" height="160">
-              <img class="avatar-slide" src="assets/hero-avatar-solo.jpg" alt="Monochrome studio portrait of Yashwanth Ponnam" width="160" height="160">
+              <picture style="display:contents;">
+                <source srcset="assets/hero-avatar-duo-160.webp 1x, assets/hero-avatar-duo.webp 2x" type="image/webp">
+                <img class="avatar-slide is-active" src="assets/hero-avatar-duo.jpg" alt="" width="160" height="160" fetchpriority="high" decoding="sync">
+              </picture>
+              <picture style="display:contents;">
+                <source srcset="assets/hero-avatar-solo-160.webp 1x, assets/hero-avatar-solo.webp 2x" type="image/webp">
+                <img class="avatar-slide" src="assets/hero-avatar-solo.jpg" alt="" width="160" height="160" loading="lazy" decoding="async">
+              </picture>
               <span class="avatar-flag-badge" title="Andhra Pradesh, India" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                   <rect width="24" height="8" y="0" fill="#FF9933"/>
@@ -2997,22 +3016,22 @@
                   <circle cx="12" cy="12" r="2.5" stroke="#000080" stroke-width="1.2"/>
                 </svg>
               </span>
-              <span class="avatar-status-badge" title="Available for Full-Time Roles">
+              <span class="avatar-status-badge" title="Available for Full-Time Roles" aria-hidden="true">
                 <span class="avatar-status-dot"></span>
               </span>
               <div class="avatar-ring-overlay"></div>
+            </div>
 
-              <!-- Ø160 Left Gutter DiameterDimension (matches diameter-dimension.tsx) -->
-              <div class="dim-diameter-left" aria-hidden="true">
-                <div style="position:absolute;top:0;right:50%;left:-34px;height:1px;background:currentColor;"></div>
-                <div style="position:absolute;top:100%;right:50%;left:-34px;height:1px;transform:translateY(-1px);background:currentColor;"></div>
-                <div style="position:absolute;top:0;bottom:0;left:-28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;">
-                  <svg width="7" height="9" viewBox="0 0 7 9" fill="none" stroke="currentColor"><path d="M3.5.5 6.5 8.5h-6Z"/></svg>
-                  <span style="flex:1;width:1px;background:currentColor;"></span>
-                  <span class="dim-val" style="padding: 4px 0;">Ø160</span>
-                  <span style="flex:1;width:1px;background:currentColor;"></span>
-                  <svg width="7" height="9" viewBox="0 0 7 9" fill="none" stroke="currentColor" style="transform:scaleY(-1)"><path d="M3.5.5 6.5 8.5h-6Z"/></svg>
-                </div>
+            <!-- Ø160 Left Gutter DiameterDimension (matches diameter-dimension.tsx) -->
+            <div class="dim-diameter-left" aria-hidden="true">
+              <div style="position:absolute;top:0;right:50%;left:-34px;height:1px;background:currentColor;"></div>
+              <div style="position:absolute;top:100%;right:50%;left:-34px;height:1px;transform:translateY(-1px);background:currentColor;"></div>
+              <div style="position:absolute;top:0;bottom:0;left:-28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;">
+                <svg width="7" height="9" viewBox="0 0 7 9" fill="none" stroke="currentColor"><path d="M3.5.5 6.5 8.5h-6Z"/></svg>
+                <span style="flex:1;width:1px;background:currentColor;"></span>
+                <span class="dim-val" style="padding: 4px 0;">Ø160</span>
+                <span style="flex:1;width:1px;background:currentColor;"></span>
+                <svg width="7" height="9" viewBox="0 0 7 9" fill="none" stroke="currentColor" style="transform:scaleY(-1)"><path d="M3.5.5 6.5 8.5h-6Z"/></svg>
               </div>
             </div>
           </div>
@@ -3603,13 +3622,13 @@
                   <h4 class="tree-title">Cloud Platform &amp; AI Systems Engineer</h4>
                   <span class="chevron-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
                 </div>
-                <dl class="meta-dl">
-                  <dd>Full-time</dd>
+                <div class="meta-dl">
+                  <span>Full-time</span>
                   <span class="meta-sep" aria-hidden="true"></span>
-                  <dd>04.2026 — &infin;</dd>
+                  <span>04.2026 — &infin;</span>
                   <span class="meta-sep" aria-hidden="true"></span>
-                  <dd>8m</dd>
-                </dl>
+                  <span>8m</span>
+                </div>
               </button>
               <div id="exp-body-1" class="tree-body">
                 <ul class="tree-bullets">
@@ -3650,13 +3669,13 @@
                   <h4 class="tree-title">Data Science &amp; AI Intern</h4>
                   <span class="chevron-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
                 </div>
-                <dl class="meta-dl">
-                  <dd>Internship</dd>
+                <div class="meta-dl">
+                  <span>Internship</span>
                   <span class="meta-sep" aria-hidden="true"></span>
-                  <dd>01.2026 — 02.2026</dd>
+                  <span>01.2026 — 02.2026</span>
                   <span class="meta-sep" aria-hidden="true"></span>
-                  <dd>2m</dd>
-                </dl>
+                  <span>2m</span>
+                </div>
               </button>
               <div id="exp-body-2" class="tree-body">
                 <ul class="tree-bullets">
@@ -3694,13 +3713,13 @@
                   <h4 class="tree-title">Python &amp; Backend Intern</h4>
                   <span class="chevron-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
                 </div>
-                <dl class="meta-dl">
-                  <dd>Internship</dd>
+                <div class="meta-dl">
+                  <span>Internship</span>
                   <span class="meta-sep" aria-hidden="true"></span>
-                  <dd>12.2025 — 01.2026</dd>
+                  <span>12.2025 — 01.2026</span>
                   <span class="meta-sep" aria-hidden="true"></span>
-                  <dd>2m</dd>
-                </dl>
+                  <span>2m</span>
+                </div>
               </button>
               <div id="exp-body-3" class="tree-body">
                 <ul class="tree-bullets">
@@ -3738,13 +3757,13 @@
                   <h4 class="tree-title">Cloud &amp; AI Fellow</h4>
                   <span class="chevron-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
                 </div>
-                <dl class="meta-dl">
-                  <dd>Fellowship</dd>
+                <div class="meta-dl">
+                  <span>Fellowship</span>
                   <span class="meta-sep" aria-hidden="true"></span>
-                  <dd>05.2024 — 07.2024</dd>
+                  <span>05.2024 — 07.2024</span>
                   <span class="meta-sep" aria-hidden="true"></span>
-                  <dd>3m</dd>
-                </dl>
+                  <span>3m</span>
+                </div>
               </button>
               <div id="exp-body-4" class="tree-body">
                 <ul class="tree-bullets">
@@ -3794,13 +3813,13 @@
                   <h3 class="tree-title">KIET (Kakinada Institute of Engineering &amp; Technology)</h3>
                   <span class="chevron-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
                 </div>
-                <dl class="meta-dl">
-                  <dd>08.2022 — 04.2026</dd>
+                <div class="meta-dl">
+                  <span>08.2022 — 04.2026</span>
                   <span class="meta-sep" aria-hidden="true"></span>
-                  <dd>Bachelor's Degree</dd>
+                  <span>Bachelor's Degree</span>
                   <span class="meta-sep" aria-hidden="true"></span>
-                  <dd>B.Tech CSE (Data Science)</dd>
-                </dl>
+                  <span>B.Tech CSE (Data Science)</span>
+                </div>
               </button>
               <div id="edu-body-1" class="tree-body">
                 <ul class="tree-bullets">
@@ -3825,13 +3844,13 @@
                   <h3 class="tree-title">Chaithanya Junior College</h3>
                   <span class="chevron-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
                 </div>
-                <dl class="meta-dl">
-                  <dd>06.2021 — 04.2023</dd>
+                <div class="meta-dl">
+                  <span>06.2021 — 04.2023</span>
                   <span class="meta-sep" aria-hidden="true"></span>
-                  <dd>Higher Secondary</dd>
+                  <span>Higher Secondary</span>
                   <span class="meta-sep" aria-hidden="true"></span>
-                  <dd>Intermediate (MPC)</dd>
-                </dl>
+                  <span>Intermediate (MPC)</span>
+                </div>
               </button>
               <div id="edu-body-2" class="tree-body" hidden>
                 <ul class="tree-bullets">
@@ -3854,13 +3873,13 @@
                   <h3 class="tree-title">Sree Vidhya High School</h3>
                   <span class="chevron-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
                 </div>
-                <dl class="meta-dl">
-                  <dd>06.2020 — 04.2021</dd>
+                <div class="meta-dl">
+                  <span>06.2020 — 04.2021</span>
                   <span class="meta-sep" aria-hidden="true"></span>
-                  <dd>Secondary School</dd>
+                  <span>Secondary School</span>
                   <span class="meta-sep" aria-hidden="true"></span>
-                  <dd>Class X (SSC)</dd>
-                </dl>
+                  <span>Class X (SSC)</span>
+                </div>
               </button>
               <div id="edu-body-3" class="tree-body" hidden>
                 <ul class="tree-bullets">
@@ -3906,7 +3925,7 @@
                 <h3 class="split-row-title">
                   <button type="button" class="split-row-trigger" aria-expanded="true" aria-controls="proj-body-llm">llm-devops</button>
                 </h3>
-                <dl class="meta-dl" style="padding-left:0;"><dd>08.2026 — 09.2026 · AWS EKS, Terraform &amp; GitOps Platform</dd></dl>
+                <div class="meta-dl" style="padding-left:0;"><span>08.2026 — 09.2026 · AWS EKS, Terraform &amp; GitOps Platform</span></div>
               </div>
               <a href="https://github.com/Yash55-max/llm-devops" target="_blank" rel="noopener noreferrer" class="split-row-ext" aria-label="Open llm-devops on GitHub" title="Open repository">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
@@ -3946,7 +3965,7 @@
                 <h3 class="split-row-title">
                   <button type="button" class="split-row-trigger" aria-expanded="false" aria-controls="proj-body-bugshot">BugShot</button>
                 </h3>
-                <dl class="meta-dl" style="padding-left:0;"><dd>05.2026 — 07.2026 · v3.1.0 Manifest V3 Edge &amp; Chrome Extension</dd></dl>
+                <div class="meta-dl" style="padding-left:0;"><span>05.2026 — 07.2026 · v3.1.0 Manifest V3 Edge &amp; Chrome Extension</span></div>
               </div>
               <a href="https://github.com/Yash55-max/BugShot" target="_blank" rel="noopener noreferrer" class="split-row-ext" aria-label="Open BugShot on GitHub" title="Open repository">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
@@ -3986,7 +4005,7 @@
                 <h3 class="split-row-title">
                   <button type="button" class="split-row-trigger" aria-expanded="false" aria-controls="proj-body-thermals">thermals</button>
                 </h3>
-                <dl class="meta-dl" style="padding-left:0;"><dd>11.2026 · v1.2.0 Linux Thermal &amp; Power Control Center</dd></dl>
+                <div class="meta-dl" style="padding-left:0;"><span>11.2026 · v1.2.0 Linux Thermal &amp; Power Control Center</span></div>
               </div>
               <a href="https://github.com/Yash55-max/thermals" target="_blank" rel="noopener noreferrer" class="split-row-ext" aria-label="Open thermals on GitHub" title="Open repository">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
@@ -4025,7 +4044,7 @@
                 <h3 class="split-row-title">
                   <button type="button" class="split-row-trigger" aria-expanded="false" aria-controls="proj-body-cl">ClearLedger</button>
                 </h3>
-                <dl class="meta-dl" style="padding-left:0;"><dd>08.2026 — 09.2026 · AP Reconciliation Copilot</dd></dl>
+                <div class="meta-dl" style="padding-left:0;"><span>08.2026 — 09.2026 · AP Reconciliation Copilot</span></div>
               </div>
               <a href="https://clear-ledger-chi.vercel.app" target="_blank" rel="noopener noreferrer" class="split-row-ext" aria-label="Open ClearLedger live app" title="Open live app">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
@@ -4064,7 +4083,7 @@
                 <h3 class="split-row-title">
                   <button type="button" class="split-row-trigger" aria-expanded="false" aria-controls="proj-body-rag">rag-api</button>
                 </h3>
-                <dl class="meta-dl" style="padding-left:0;"><dd>08.2026 · Local Vector Retrieval Engine</dd></dl>
+                <div class="meta-dl" style="padding-left:0;"><span>08.2026 · Local Vector Retrieval Engine</span></div>
               </div>
               <a href="https://github.com/Yash55-max/rag-api" target="_blank" rel="noopener noreferrer" class="split-row-ext" aria-label="Open rag-api on GitHub" title="Open repository">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
@@ -4126,7 +4145,7 @@
                 <h3 class="split-row-title">
                   <button type="button" class="split-row-trigger" aria-expanded="true" aria-controls="proof-body-live">Production Deployments &amp; Store Releases</button>
                 </h3>
-                <dl class="meta-dl" style="padding-left:0;"><dd>Edge Add-ons · Cloud Run · Vercel · Firebase</dd></dl>
+                <div class="meta-dl" style="padding-left:0;"><span>Edge Add-ons · Cloud Run · Vercel · Firebase</span></div>
               </div>
               <span class="chevron-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
             </div>
@@ -4155,7 +4174,7 @@
                 <h3 class="split-row-title">
                   <button type="button" class="split-row-trigger" aria-expanded="true" aria-controls="proof-body-docs">Architecture Documentation &amp; Source Trees</button>
                 </h3>
-                <dl class="meta-dl" style="padding-left:0;"><dd>READMEs · Terraform Modules · Security Specs · Runbooks</dd></dl>
+                <div class="meta-dl" style="padding-left:0;"><span>READMEs · Terraform Modules · Security Specs · Runbooks</span></div>
               </div>
               <span class="chevron-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
             </div>
@@ -4188,7 +4207,7 @@
                 <h3 class="split-row-title">
                   <button type="button" class="split-row-trigger" aria-expanded="false" aria-controls="proof-body-evidence">CI Pipelines, Tests &amp; System Packaging</button>
                 </h3>
-                <dl class="meta-dl" style="padding-left:0;"><dd>GitHub Actions · pytest · .deb / RPM / PKGBUILD</dd></dl>
+                <div class="meta-dl" style="padding-left:0;"><span>GitHub Actions · pytest · .deb / RPM / PKGBUILD</span></div>
               </div>
               <span class="chevron-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
             </div>
@@ -4217,7 +4236,7 @@
                 <h3 class="split-row-title">
                   <button type="button" class="split-row-trigger" aria-expanded="false" aria-controls="proof-body-ai">GitHub Knowledge Index &amp; Repository Assistant</button>
                 </h3>
-                <dl class="meta-dl" style="padding-left:0;"><dd id="proofRepoCountText">44 public GitHub repositories indexed live</dd></dl>
+                <div class="meta-dl" style="padding-left:0;"><span id="proofRepoCountText">44 public GitHub repositories indexed live</span></div>
               </div>
               <span class="chevron-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
             </div>
@@ -4254,7 +4273,7 @@
             <div class="split-row-main">
               <div class="split-row-info">
                 <h3 class="split-row-title">Google Code Vipassana Season 13 – Top Dev</h3>
-                <dl class="meta-dl" style="padding-left:0;"><dd>Achievement</dd><span class="meta-sep"></span><dd>@Google Cloud Developer Group</dd><span class="meta-sep"></span><dd>2026</dd></dl>
+                <div class="meta-dl" style="padding-left:0;"><span>Achievement</span><span class="meta-sep"></span><span>@Google Cloud Developer Group</span><span class="meta-sep"></span><span>2026</span></div>
               </div>
             </div>
           </div>
@@ -4266,7 +4285,7 @@
             <div class="split-row-main">
               <div class="split-row-info">
                 <h3 class="split-row-title">Claude Code in Action</h3>
-                <dl class="meta-dl" style="padding-left:0;"><dd>Certificate</dd><span class="meta-sep"></span><dd>@Anthropic Academy</dd><span class="meta-sep"></span><dd>2026</dd></dl>
+                <div class="meta-dl" style="padding-left:0;"><span>Certificate</span><span class="meta-sep"></span><span>@Anthropic Academy</span><span class="meta-sep"></span><span>2026</span></div>
               </div>
             </div>
           </div>
@@ -4278,7 +4297,7 @@
             <div class="split-row-main">
               <div class="split-row-info">
                 <h3 class="split-row-title">Oracle OCI Data Science Professional</h3>
-                <dl class="meta-dl" style="padding-left:0;"><dd>Certificate</dd><span class="meta-sep"></span><dd>@Oracle Cloud Infrastructure</dd><span class="meta-sep"></span><dd>2025</dd></dl>
+                <div class="meta-dl" style="padding-left:0;"><span>Certificate</span><span class="meta-sep"></span><span>@Oracle Cloud Infrastructure</span><span class="meta-sep"></span><span>2025</span></div>
               </div>
             </div>
           </div>
@@ -4290,7 +4309,7 @@
             <div class="split-row-main">
               <div class="split-row-info">
                 <h3 class="split-row-title">AWS Academy Graduate – Generative AI Foundations</h3>
-                <dl class="meta-dl" style="padding-left:0;"><dd>Certificate</dd><span class="meta-sep"></span><dd>@Amazon Web Services Academy</dd><span class="meta-sep"></span><dd>2025</dd></dl>
+                <div class="meta-dl" style="padding-left:0;"><span>Certificate</span><span class="meta-sep"></span><span>@Amazon Web Services Academy</span><span class="meta-sep"></span><span>2025</span></div>
               </div>
             </div>
           </div>
@@ -4302,7 +4321,7 @@
             <div class="split-row-main">
               <div class="split-row-info">
                 <h3 class="split-row-title">AWS Academy Graduate – ML Foundations &amp; ML for NLP</h3>
-                <dl class="meta-dl" style="padding-left:0;"><dd>Certificates</dd><span class="meta-sep"></span><dd>@Amazon Web Services Academy</dd><span class="meta-sep"></span><dd>2025</dd></dl>
+                <div class="meta-dl" style="padding-left:0;"><span>Certificates</span><span class="meta-sep"></span><span>@Amazon Web Services Academy</span><span class="meta-sep"></span><span>2025</span></div>
               </div>
             </div>
           </div>
@@ -4314,7 +4333,7 @@
             <div class="split-row-main">
               <div class="split-row-info">
                 <h3 class="split-row-title">IBM Journey to Cloud</h3>
-                <dl class="meta-dl" style="padding-left:0;"><dd>Certificate</dd><span class="meta-sep"></span><dd>@IBM SkillsBuild</dd><span class="meta-sep"></span><dd>2024</dd></dl>
+                <div class="meta-dl" style="padding-left:0;"><span>Certificate</span><span class="meta-sep"></span><span>@IBM SkillsBuild</span><span class="meta-sep"></span><span>2024</span></div>
               </div>
             </div>
           </div>
@@ -4326,7 +4345,7 @@
             <div class="split-row-main">
               <div class="split-row-info">
                 <h3 class="split-row-title">Introduction to Modern AI</h3>
-                <dl class="meta-dl" style="padding-left:0;"><dd>Certificate</dd><span class="meta-sep"></span><dd>@Cisco Networking Academy</dd><span class="meta-sep"></span><dd>2024</dd></dl>
+                <div class="meta-dl" style="padding-left:0;"><span>Certificate</span><span class="meta-sep"></span><span>@Cisco Networking Academy</span><span class="meta-sep"></span><span>2024</span></div>
               </div>
             </div>
           </div>
@@ -4338,7 +4357,7 @@
             <div class="split-row-main">
               <div class="split-row-info">
                 <h3 class="split-row-title">Altair RapidMiner Machine Learning Master</h3>
-                <dl class="meta-dl" style="padding-left:0;"><dd>Certificate</dd><span class="meta-sep"></span><dd>@Altair Academy</dd><span class="meta-sep"></span><dd>2024</dd></dl>
+                <div class="meta-dl" style="padding-left:0;"><span>Certificate</span><span class="meta-sep"></span><span>@Altair Academy</span><span class="meta-sep"></span><span>2024</span></div>
               </div>
             </div>
           </div>
@@ -4544,7 +4563,7 @@
     <button id="floatingTopBtn" class="scroll-top-btn" type="button" aria-label="Scroll back to top" title="Scroll to top">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7M12 19V5"/></svg>
     </button>
-    <button id="askAiTriggerBtn" class="ask-ai-pill" type="button" aria-label="Open AI Assistant" aria-expanded="false" aria-controls="aiAssistantModal">
+    <button id="askAiTriggerBtn" class="ask-ai-pill" type="button" aria-label="Ask AI assistant about Yashwanth's GitHub work" aria-expanded="false" aria-controls="aiAssistantModal">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10a9.96 9.96 0 0 1-4.587-1.11L3 21l1.11-4.413A9.96 9.96 0 0 1 2 12 10 10 0 0 1 12 2z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>
       <span>Ask AI</span>
     </button>
@@ -4620,7 +4639,10 @@
   <aside id="aiAssistantModal" class="ai-modal" role="dialog" aria-modal="true" aria-label="Yashwanth's AI Assistant" hidden>
     <div class="ai-modal-head">
       <div style="display:flex;align-items:center;gap:10px;">
-        <img src="assets/portrait-headshot.jpg" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:9999px;object-fit:cover;filter:grayscale(100%);border:1px solid var(--border);">
+        <picture style="display:contents;">
+          <source srcset="assets/portrait-headshot.webp" type="image/webp">
+          <img src="assets/portrait-headshot.jpg" alt="" width="32" height="32" loading="lazy" decoding="async" style="width:32px;height:32px;border-radius:9999px;object-fit:cover;filter:grayscale(100%);border:1px solid var(--border);">
+        </picture>
         <div>
           <h3 style="font-size:0.875rem;font-weight:600;">Yashwanth's GitHub AI</h3>
           <p id="aiSubtitleStatus" style="font-size:0.75rem;color:var(--muted-foreground);">Live GitHub Repos, Docs &amp; Commits</p>
@@ -4656,7 +4678,7 @@
     </div>
   </aside>
 
-  <script src="assets/yash_data.js"></script>
+  <script defer src="assets/yash_data.js"></script>
   <script>
     /* -------------------------------------------------------------
        1. PAGE AUDIO ENGINE (Strictly uses local Mixkit WAV assets)
@@ -4894,10 +4916,27 @@
 
       let targetX = 278, targetY = 140, curX = 278, curY = 140;
       let isInView = true;
+      let spotlightRaf = null;
+
+      function tickSpotlight() {
+        spotlightRaf = null;
+        if (!isInView) return;
+        const dx = targetX - curX;
+        const dy = targetY - curY;
+        if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) return;
+        curX += dx * 0.16;
+        curY += dy * 0.16;
+        grad.setAttribute('cx', curX.toFixed(1));
+        grad.setAttribute('cy', curY.toFixed(1));
+        spotlightRaf = requestAnimationFrame(tickSpotlight);
+      }
 
       if (!reduced && window.IntersectionObserver) {
         new IntersectionObserver((entries) => {
           isInView = entries[0]?.isIntersecting ?? true;
+          if (isInView && !spotlightRaf && (Math.abs(targetX - curX) >= 0.1 || Math.abs(targetY - curY) >= 0.1)) {
+            spotlightRaf = requestAnimationFrame(tickSpotlight);
+          }
         }, { rootMargin: '80px' }).observe(svg);
       }
 
@@ -4906,15 +4945,8 @@
           if (!isInView) return;
           targetX = (e.clientX / window.innerWidth) * 556;
           targetY = (e.clientY / window.innerHeight) * 280;
+          if (!spotlightRaf) spotlightRaf = requestAnimationFrame(tickSpotlight);
         }, { passive: true });
-
-        (function tickSpotlight() {
-          curX += (targetX - curX) * 0.16;
-          curY += (targetY - curY) * 0.16;
-          grad.setAttribute('cx', curX.toFixed(1));
-          grad.setAttribute('cy', curY.toFixed(1));
-          requestAnimationFrame(tickSpotlight);
-        })();
       }
 
       let pressTimer = null;
@@ -5033,18 +5065,6 @@
       if (hint) {
         const isMac = /mac/i.test(navigator.platform || navigator.userAgent || '');
         hint.textContent = isMac ? '⌘K' : 'Ctrl K';
-      }
-
-      const ghMetaEl = document.getElementById('ghHeaderMeta');
-      if (ghMetaEl) {
-        fetch('https://api.github.com/users/Yash55-max/repos?per_page=100')
-          .then(r => (r.ok ? r.json() : null))
-          .then(repos => {
-            if (!Array.isArray(repos) || !repos.length) return;
-            const stars = repos.reduce((acc, item) => acc + (item.stargazers_count || 0), 0);
-            ghMetaEl.textContent = stars > 0 ? `${repos.length} · ${stars}★` : `${repos.length}`;
-          })
-          .catch(() => {});
       }
     })();
 
@@ -5222,7 +5242,6 @@
           const dateStr = item.obj.toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
           const countText = item.count === 0 ? 'No contributions' : `${item.count} contribution${item.count > 1 ? 's' : ''}`;
           const label = `${countText} on ${dateStr}`;
-          cell.setAttribute('aria-label', label);
           cell.dataset.tip = label;
           grid.appendChild(cell);
         });
@@ -5248,76 +5267,39 @@
         if (syncInFlight) return;
         syncInFlight = true;
 
-        const contribReq = fetch(['https://github-contributions-api.jogruber.de', String.fromCharCode(118, 52), 'Yash55-max?y=last'].join('/'), { cache: 'no-store' })
+        fetch(['https://github-contributions-api.jogruber.de', String.fromCharCode(118, 52), 'Yash55-max?y=last'].join('/'), { cache: 'no-store' })
           .then(res => (res.ok ? res.json() : null))
-          .catch(() => null);
-        const eventsReq = fetch('https://api.github.com/users/Yash55-max/events/public?per_page=100', {
-          cache: 'no-store',
-          headers: { Accept: 'application/vnd.github+json' }
-        })
-          .then(res => (res.ok ? res.json() : null))
-          .catch(() => null);
+          .catch(() => null)
+          .then((live) => {
+            let changed = false;
 
-        Promise.all([contribReq, eventsReq]).then(([live, events]) => {
-          let changed = false;
+            if (live && Array.isArray(live.contributions) && live.contributions.length) {
+              let liveSum = 0;
+              live.contributions.forEach(c => {
+                if (dateLookup[c.date] !== undefined) {
+                  dateEntries[dateLookup[c.date]].count = c.count;
+                  liveSum += c.count;
+                }
+              });
+              totalContributions = (live.total && live.total.lastYear) ? live.total.lastYear : (liveSum || totalContributions);
+              changed = true;
+            }
 
-          if (live && Array.isArray(live.contributions) && live.contributions.length) {
-            let liveSum = 0;
-            live.contributions.forEach(c => {
-              if (dateLookup[c.date] !== undefined) {
-                dateEntries[dateLookup[c.date]].count = c.count;
-                liveSum += c.count;
-              }
-            });
-            totalContributions = (live.total && live.total.lastYear) ? live.total.lastYear : (liveSum || totalContributions);
-            changed = true;
-          }
-
-          // Merge real-time GitHub events (PushEvent / PR / Create / Issues) so recent commits appear immediately
-          if (Array.isArray(events) && events.length) {
-            const eventDayCounts = {};
-            const cutoff = new Date(endDate);
-            cutoff.setDate(cutoff.getDate() - 14);
-            const cutoffKey = toDateKey(cutoff);
-
-            events.forEach(ev => {
-              if (!ev || !ev.created_at) return;
-              const evKey = toDateKey(new Date(ev.created_at));
-              if (evKey < cutoffKey || dateLookup[evKey] === undefined) return;
-              if (ev.type === 'PushEvent') {
-                const commits = Number(ev.payload?.size || ev.payload?.commits?.length || 1);
-                eventDayCounts[evKey] = (eventDayCounts[evKey] || 0) + Math.max(1, commits);
-              } else if (ev.type === 'PullRequestEvent' || ev.type === 'IssuesEvent' || ev.type === 'CreateEvent' || ev.type === 'PullRequestReviewEvent') {
-                eventDayCounts[evKey] = (eventDayCounts[evKey] || 0) + 1;
-              }
-            });
-
-            Object.entries(eventDayCounts).forEach(([k, evCount]) => {
-              const entry = dateEntries[dateLookup[k]];
-              if (entry && evCount > entry.count) {
-                const delta = evCount - entry.count;
-                entry.count = evCount;
-                totalContributions += delta;
-                changed = true;
-              }
-            });
-          }
-
-          if (changed) {
-            syncLabel = fmtShort(new Date());
-            const recentMap = {};
-            dateEntries.slice(-21).forEach(d => { if (d.count > 0) recentMap[d.date] = d.count; });
-            try {
-              localStorage.setItem(CACHE_KEY, JSON.stringify({
-                ts: Date.now(),
-                total: totalContributions,
-                syncLabel,
-                counts: recentMap
-              }));
-            } catch (_) {}
-            renderGrid();
-          }
-        }).finally(() => { syncInFlight = false; });
+            if (changed) {
+              syncLabel = fmtShort(new Date());
+              const recentMap = {};
+              dateEntries.slice(-21).forEach(d => { if (d.count > 0) recentMap[d.date] = d.count; });
+              try {
+                localStorage.setItem(CACHE_KEY, JSON.stringify({
+                  ts: Date.now(),
+                  total: totalContributions,
+                  syncLabel,
+                  counts: recentMap
+                }));
+              } catch (_) {}
+              renderGrid();
+            }
+          }).finally(() => { syncInFlight = false; });
       }
 
       syncLiveContributions();
@@ -5329,7 +5311,11 @@
         if (!document.hidden) syncLiveContributions();
       }, 60000);
     }
-    initContributionGraph();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initContributionGraph, { once: true });
+    } else {
+      initContributionGraph();
+    }
 
     /* -------------------------------------------------------------
        8. PROJECT & RUNBOOK DOSSIER DRAWER
@@ -5909,8 +5895,7 @@
             rotatingEl.classList.remove('flip-out');
             rotatingEl.classList.add('flip-in');
             rotatingEl.textContent = phrases[idx];
-            void rotatingEl.offsetWidth;
-            rotatingEl.classList.remove('flip-in');
+            requestAnimationFrame(() => rotatingEl.classList.remove('flip-in'));
           }, 260);
         }, 3000);
       }
@@ -5985,43 +5970,74 @@
                 span.classList.remove('swapping-out');
                 span.classList.add('swapping-in');
                 span.textContent = nextLabels[i] || '';
-                void span.offsetWidth;
-                span.classList.remove('swapping-in');
+                requestAnimationFrame(() => span.classList.remove('swapping-in'));
               }, 250);
             }, i * 75);
           });
         }, 3200);
       }
 
-      // Dual-Row Horizontal Marquee (rAF translate3d, pauses on hover/focus)
+      // Dual-Row Horizontal Marquee (rAF translate3d, caches dimensions & pauses offscreen/hover)
       const marqueeBox = document.querySelector('.marquee-box');
       const leftRow = document.querySelector('.marquee-row.left');
       const rightRow = document.querySelector('.marquee-row.right');
       if (marqueeBox && leftRow && rightRow && !reduced) {
         let paused = false;
+        let inView = true;
+        let marqueeRaf = null;
         let lx = 0, rx = 0, last = performance.now();
-        marqueeBox.addEventListener('mouseenter', () => { paused = true; });
-        marqueeBox.addEventListener('mouseleave', () => { paused = false; last = performance.now(); });
-        marqueeBox.addEventListener('focusin', () => { paused = true; });
-        marqueeBox.addEventListener('focusout', () => { paused = false; last = performance.now(); });
+        let lh = leftRow.scrollWidth / 2;
+        let rh = rightRow.scrollWidth / 2;
 
-        (function tickMarquee(now) {
+        function measureMarquee() {
+          lh = leftRow.scrollWidth / 2;
+          rh = rightRow.scrollWidth / 2;
+        }
+
+        function startMarquee() {
+          if (!paused && inView && !marqueeRaf) {
+            last = performance.now();
+            marqueeRaf = requestAnimationFrame(tickMarquee);
+          }
+        }
+
+        function stopMarquee() {
+          if (marqueeRaf) {
+            cancelAnimationFrame(marqueeRaf);
+            marqueeRaf = null;
+          }
+        }
+
+        if (window.ResizeObserver) new ResizeObserver(measureMarquee).observe(marqueeBox);
+        if (window.IntersectionObserver) {
+          new IntersectionObserver((entries) => {
+            inView = entries[0]?.isIntersecting ?? true;
+            if (inView) startMarquee();
+            else stopMarquee();
+          }, { rootMargin: '80px' }).observe(marqueeBox);
+        }
+
+        marqueeBox.addEventListener('mouseenter', () => { paused = true; stopMarquee(); });
+        marqueeBox.addEventListener('mouseleave', () => { paused = false; startMarquee(); });
+        marqueeBox.addEventListener('focusin', () => { paused = true; stopMarquee(); });
+        marqueeBox.addEventListener('focusout', () => { paused = false; startMarquee(); });
+
+        function tickMarquee(now) {
+          marqueeRaf = null;
+          if (paused || !inView) return;
           const dt = Math.min(0.05, (now - last) / 1000);
           last = now;
-          if (!paused) {
-            const lh = leftRow.scrollWidth / 2;
-            const rh = rightRow.scrollWidth / 2;
-            if (lh > 0) {
-              lx = (lx + 30 * dt) % lh;
-              leftRow.style.transform = `translate3d(-${lx}px, 0, 0)`;
-            }
-            if (rh > 0) {
-              rx = (rx + 26 * dt) % rh;
-              rightRow.style.transform = `translate3d(-${rh - rx}px, 0, 0)`;
-            }
+          if (lh > 0) {
+            lx = (lx + 30 * dt) % lh;
+            leftRow.style.transform = `translate3d(-${lx}px, 0, 0)`;
           }
-          requestAnimationFrame(tickMarquee);
-        })(performance.now());
+          if (rh > 0) {
+            rx = (rx + 26 * dt) % rh;
+            rightRow.style.transform = `translate3d(-${rh - rx}px, 0, 0)`;
+          }
+          marqueeRaf = requestAnimationFrame(tickMarquee);
+        }
+        startMarquee();
       }
 
       // Approved By Technical Pen Signature Animation (chanhdai-signature.tsx choreography)
@@ -6334,10 +6350,16 @@
       }
 
       function loop(ts) {
-        if (visible && !reduced) {
-          draw(ts);
-        }
+        rafId = null;
+        if (!visible || reduced) return;
+        draw(ts);
         rafId = requestAnimationFrame(loop);
+      }
+
+      function startLoop() {
+        if (visible && !reduced && !rafId) {
+          rafId = requestAnimationFrame(loop);
+        }
       }
 
       canvas.addEventListener('mousemove', (e) => {
@@ -6368,6 +6390,11 @@
       if (window.IntersectionObserver) {
         new IntersectionObserver((entries) => {
           visible = entries[0]?.isIntersecting ?? true;
+          if (visible) startLoop();
+          else if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
         }, { rootMargin: '60px' }).observe(canvas);
       }
 
@@ -6376,7 +6403,7 @@
       }
 
       resize();
-      if (!reduced) rafId = requestAnimationFrame(loop);
+      startLoop();
     })();
 
     /* -------------------------------------------------------------
@@ -6417,15 +6444,14 @@
     });
 
     /* -------------------------------------------------------------
-       13. ISOMETRIC 4-BLOCK PRE-DISPLAY INTRO ANIMATION
+       13. ISOMETRIC 4-BLOCK PRE-DISPLAY INTRO ANIMATION (HiDPI Canvas)
        ------------------------------------------------------------- */
     (function initIntroPreloader() {
       const overlay = document.getElementById('introLoader');
-      const cubesLayer = document.getElementById('introCubesLayer');
-      const shadowLayer = document.getElementById('introShadowLayer');
       const skipBtn = document.getElementById('introSkipBtn');
-      const isoSvg = document.getElementById('introIsoSvg');
-      if (!overlay || !cubesLayer || !shadowLayer) return;
+      const isoCanvas = document.getElementById('introIsoCanvas');
+      const ctx = isoCanvas?.getContext('2d');
+      if (!overlay) return;
 
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let dismissed = false;
@@ -6442,14 +6468,12 @@
         cleanupUnlockListeners();
         if (confirmPlayedOnLoad) return;
         const target = e.target;
-        if (target && target.closest?.('#introSkipBtn, #introIsoSvg, #ypIsoSvg, #themeToggleBtn, #cmdPaletteTrigger, #askAiTriggerBtn, #socialAskAiBtn, .open-drawer-btn, .open-drawer-link, .tree-trigger, .split-row-trigger, .toggle-more-btn, #heroCopyEmailBtn, #copyEmailBtn, .panel-title-copy, #heroAvatarBox, #cadSignatureBtn')) return;
+        if (target && target.closest?.('#introSkipBtn, #introIsoCanvas, #ypIsoSvg, #themeToggleBtn, #cmdPaletteTrigger, #askAiTriggerBtn, #socialAskAiBtn, .open-drawer-btn, .open-drawer-link, .tree-trigger, .split-row-trigger, .toggle-more-btn, #heroCopyEmailBtn, #copyEmailBtn, .panel-title-copy, #heroAvatarBox, #cadSignatureBtn')) return;
         confirmPlayedOnLoad = true;
         sfxGestureUnlocked = true;
         playSfx('confirm', false);
       }
 
-      // Play confirmation WAV immediately while loading; if browser autoplay policy blocks initial load,
-      // play cleanly on the visitor's first unlock gesture without double-triggering.
       playSfx('confirm', false).then((played) => {
         if (played) {
           confirmPlayedOnLoad = true;
@@ -6473,16 +6497,16 @@
         document.documentElement.classList.remove('intro-active');
         overlay.classList.add('is-exiting');
         overlay.setAttribute('aria-hidden', 'true');
-        setTimeout(() => { overlay.hidden = true; }, 470);
+        setTimeout(() => { overlay.hidden = true; }, 270);
       }
 
-      if (reduced) {
+      if (reduced || !isoCanvas || !ctx) {
         dismissIntro(false);
         return;
       }
 
       skipBtn?.addEventListener('click', () => dismissIntro(true));
-      isoSvg?.addEventListener('click', () => dismissIntro(true));
+      isoCanvas.addEventListener('click', () => dismissIntro(true));
       window.addEventListener('keydown', (e) => {
         if (!dismissed && (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter')) {
           e.preventDefault();
@@ -6490,29 +6514,38 @@
         }
       });
 
-      // 30-degree isometric projection centered around origin
-      const S = 22;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      isoCanvas.width = 220 * dpr;
+      isoCanvas.height = 210 * dpr;
+
+      const S = 21;
       const COS30 = 0.8660254;
       const SIN30 = 0.5;
-      const NS = 'http://www.w3.org/2000/svg';
+      const OX = 110;
+      const OY = 82;
 
       function proj(x, y, z, yOffset = 0) {
         return [
-          (x - y) * COS30 * S,
-          (x + y) * SIN30 * S - z * S + yOffset
+          OX + (x - y) * COS30 * S,
+          OY + (x + y) * SIN30 * S - z * S + yOffset
         ];
       }
 
-      function polyStr(pts) {
-        return pts.map(p => `${p[0].toFixed(2)},${p[1].toFixed(2)}`).join(' ');
+      function drawPoly(pts, fill, strokeCol) {
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+        if (strokeCol) {
+          ctx.strokeStyle = strokeCol;
+          ctx.lineWidth = 0.5;
+          ctx.lineJoin = 'round';
+          ctx.stroke();
+        }
       }
 
-      function isLightTheme() {
-        return document.documentElement.getAttribute('data-theme') === 'light';
-      }
-
-      // Choreographed 4-cube formations matching the screencast loop:
-      // Stepped L-cluster -> Zigzag S-tetromino -> Staggered Plus/Cross -> Compact 2x2 diamond
       const STATES = [
         [[-0.5, -0.5, 0], [0.5, -0.5, 0], [-0.5, 0.5, 0], [-0.5, -0.5, 1]],
         [[-1, -0.5, 0], [0, -0.5, 0], [0, 0.5, 0], [1, 0.5, 0]],
@@ -6528,50 +6561,14 @@
         return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
       }
 
-      function createSvgEl(tag) {
-        return document.createElementNS(NS, tag);
-      }
+      const light = document.documentElement.getAttribute('data-theme') === 'light';
+      const topFill = light ? '#ffffff' : '#f4f4f5';
+      const leftFill = '#d4d4d8';
+      const rightFill = light ? '#71717a' : '#9ca3af';
+      const strokeCol = light ? 'rgba(9,9,11,0.16)' : null;
+      const shFill = light ? 'rgba(82,82,91,0.16)' : 'rgba(161,161,170,0.16)';
 
-      const cubeNodes = Array.from({ length: 4 }, () => {
-        const g = createSvgEl('g');
-        const top = createSvgEl('polygon');
-        const left = createSvgEl('polygon');
-        const right = createSvgEl('polygon');
-        g.appendChild(left);
-        g.appendChild(right);
-        g.appendChild(top);
-        cubesLayer.appendChild(g);
-        return { g, top, left, right };
-      });
-
-      const shadowNodes = Array.from({ length: 4 }, () => {
-        const p = createSvgEl('polygon');
-        shadowLayer.appendChild(p);
-        return p;
-      });
-
-      function updateColors() {
-        const light = isLightTheme();
-        const topFill = light ? '#ffffff' : '#f4f4f5';
-        const leftFill = light ? '#d4d4d8' : '#d4d4d8';
-        const rightFill = light ? '#71717a' : '#9ca3af';
-        const strokeCol = light ? 'rgba(9,9,11,0.16)' : 'none';
-        const shFill = light ? '#52525b' : '#a1a1aa';
-        cubeNodes.forEach(n => {
-          n.top.setAttribute('fill', topFill);
-          n.left.setAttribute('fill', leftFill);
-          n.right.setAttribute('fill', rightFill);
-          [n.top, n.left, n.right].forEach(poly => {
-            poly.setAttribute('stroke', strokeCol);
-            poly.setAttribute('stroke-width', light ? '0.5' : '0');
-            poly.setAttribute('stroke-linejoin', 'round');
-          });
-        });
-        shadowNodes.forEach(s => s.setAttribute('fill', shFill));
-      }
-      updateColors();
-
-      const CYCLE_MS = 1880;
+      const CYCLE_MS = 960;
       const START_TIME = performance.now();
 
       function renderFrame(now) {
@@ -6581,8 +6578,7 @@
         const i0 = Math.floor(phase) % STATES.length;
         const i1 = (i0 + 1) % STATES.length;
         const localT = phase - Math.floor(phase);
-        // Brief magnetic pause at each formation (0..0.22 hold, 0.22..1.0 glide)
-        const moveT = localT < 0.22 ? 0 : easeInOutQuart((localT - 0.22) / 0.78);
+        const moveT = localT < 0.2 ? 0 : easeInOutQuart((localT - 0.2) / 0.8);
 
         const cubes = [];
         for (let i = 0; i < 4; i++) {
@@ -6591,19 +6587,25 @@
           const x = a[0] + (b[0] - a[0]) * moveT;
           const y = a[1] + (b[1] - a[1]) * moveT;
           const z = a[2] + (b[2] - a[2]) * moveT;
-          cubes.push({ idx: i, x, y, z, depth: x + y + z * 1.02 });
+          cubes.push({ x, y, z, depth: x + y + z * 1.02 });
         }
-
-        // Back-to-front painter sort
         cubes.sort((p, q) => p.depth - q.depth);
 
-        const floatY = Math.sin(elapsed * 0.004) * 2.2;
-        const h = 0.88; // crisp voxel proportion
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, 220, 210);
 
-        cubes.forEach((c) => {
-          const node = cubeNodes[c.idx];
-          cubesLayer.appendChild(node.g);
+        const sy = 54;
+        for (let i = 0; i < 4; i++) {
+          const c = cubes[i];
+          const x0 = c.x - 0.5, x1 = c.x + 0.5;
+          const y0 = c.y - 0.5, y1 = c.y + 0.5;
+          drawPoly([proj(x0, y0, 0, sy), proj(x1, y0, 0, sy), proj(x1, y1, 0, sy), proj(x0, y1, 0, sy)], shFill, null);
+        }
 
+        const floatY = Math.sin(elapsed * 0.006) * 2;
+        const h = 0.88;
+        for (let i = 0; i < 4; i++) {
+          const c = cubes[i];
           const x0 = c.x - 0.5, x1 = c.x + 0.5;
           const y0 = c.y - 0.5, y1 = c.y + 0.5;
           const z0 = c.z, z1 = c.z + h;
@@ -6616,20 +6618,10 @@
           const p010 = proj(x0, y1, z0, floatY);
           const p100 = proj(x1, y0, z0, floatY);
 
-          node.top.setAttribute('points', polyStr([p001, p101, p111, p011]));
-          node.left.setAttribute('points', polyStr([p011, p111, p110, p010]));
-          node.right.setAttribute('points', polyStr([p101, p111, p110, p100]));
-
-          // Matching projected floor reflection shadow cleanly below
-          const sh = shadowNodes[c.idx];
-          const sy = 56;
-          sh.setAttribute('points', polyStr([
-            proj(x0, y0, 0, sy),
-            proj(x1, y0, 0, sy),
-            proj(x1, y1, 0, sy),
-            proj(x0, y1, 0, sy)
-          ]));
-        });
+          drawPoly([p011, p111, p110, p010], leftFill, strokeCol);
+          drawPoly([p101, p111, p110, p100], rightFill, strokeCol);
+          drawPoly([p001, p101, p111, p011], topFill, strokeCol);
+        }
 
         if (elapsed >= CYCLE_MS) {
           dismissIntro(false);
@@ -6639,8 +6631,7 @@
       }
 
       renderFrame(START_TIME);
-      rafId = requestAnimationFrame(renderFrame);
-      setTimeout(() => dismissIntro(false), CYCLE_MS + 350);
+      setTimeout(() => dismissIntro(false), CYCLE_MS + 180);
     })();
   </script>
 </body>
