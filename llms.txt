@@ -8,7 +8,7 @@ GitHub: https://github.com/Yash55-max
 LinkedIn: https://www.linkedin.com/in/yashwanth-ponnam-a97921256/
 
 ## Key Pages
-- [Home & Engineering Portfolio](https://yashwanthponnam.dpdns.org/index.html)
+- [Home & Engineering Portfolio](https://yashwanthponnam.dpdns.org/)
 - [Markdown Profile Summary](https://yashwanthponnam.dpdns.org/index.md)
 - [Freelance & Consulting](https://yashwanthponnam.dpdns.org/freelance.html)
 - [Privacy Policy](https://yashwanthponnam.dpdns.org/privacy.html)
