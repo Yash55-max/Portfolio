@@ -5,7 +5,7 @@
 **Email:** yashwanthponnam55@gmail.com  
 **Website:** https://yashwanthponnam.dpdns.org/  
 **GitHub:** https://github.com/Yash55-max  
-**LinkedIn:** https://www.linkedin.com/in/yashwanth-ponnam-a97921256/  
+**LinkedIn:** https://www.linkedin.com/in/yashwanth-ponnam/  
 
 ## Summary
 DevOps & AI Systems Engineer building production-grade Kubernetes infrastructure on AWS EKS, declarative Terraform modules, automated GitOps CI/CD pipelines, and reliable local/agentic AI systems.
@@ -28,11 +28,15 @@ DevOps & AI Systems Engineer building production-grade Kubernetes infrastructure
 - **Intermediate (MPC)** — Chaithanya Junior College (`2021 – 2023`)
 - **Class X (SSC)** — Sree Vidhya High School (`2020 – 2021`)
 
-## Recognition & Certifications
-- Google Code Vipassana Season 13 – Top Dev (Google Cloud Developer Group, 2026)
-- Anthropic Claude Code in Action (Anthropic, 2026)
-- Oracle OCI Data Science Professional (Oracle Cloud, 2025)
-- AWS Academy Graduate – Generative AI Foundations & ML Foundations/NLP (AWS Academy, 2025)
-- IBM Journey to Cloud (IBM SkillsBuild, 2024)
-- Cisco Intro to Modern AI (Cisco Networking Academy, 2024)
-- Altair RapidMiner ML Master (Altair, 2024)
+## Recognition, Honors & Certifications
+- Code Vipassana Season 14 Top 40 Developer — Google Developers Group [Cloud Kochi] (`03.2026`)
+- Code Vipassana Season 13 Top 10 Developer — Google Developers Group [Cloud Kochi] (`01.2026`)
+- NXT WAVE – Gen AI Buildathon — NXTWAVE (`09.2025`)
+- Claude Code in Action — Anthropic Academy (`2026`)
+- AI Aware Badge – AI For All — Intel Corporation (`08.2025`)
+- Oracle OCI Data Science Professional — Oracle Cloud Infrastructure (`2025`)
+- AWS Academy Graduate – Generative AI Foundations & ML Foundations/NLP — AWS Academy (`2025`)
+- BCG GenAI, Deloitte Australia Data Analytics, Tata Group Data Visualisation & Accenture Data Analytics Job Simulations — Forage (`01.2025 – 02.2025`)
+- IBM Journey to Cloud — IBM SkillsBuild (`2024`)
+- Introduction to Modern AI — Cisco Networking Academy (`2024`)
+- Altair RapidMiner Machine Learning Master, Data Engineering Master/Professional, and Applications & Use Cases Master/Professional Certifications — Altair RapidMiner (`08.2024 – 10.2024`)
