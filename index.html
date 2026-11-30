@@ -61,8 +61,18 @@
         "name": "Yashwanth Ponnam | DevOps & AI Systems Engineer",
         "isPartOf": { "@id": "https://yashwanthponnam.is-a.dev/#website" },
         "mainEntity": { "@id": "https://yashwanthponnam.is-a.dev/#person" },
+        "primaryImageOfPage": { "@id": "https://yashwanthponnam.is-a.dev/#headshot" },
         "dateModified": "2026-11-30",
         "inLanguage": "en-US"
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://yashwanthponnam.is-a.dev/#headshot",
+        "url": "https://yashwanthponnam.is-a.dev/assets/portrait-headshot.jpg",
+        "contentUrl": "https://yashwanthponnam.is-a.dev/assets/portrait-headshot.jpg",
+        "width": 800,
+        "height": 800,
+        "caption": "Yashwanth Ponnam — DevOps & AI Systems Engineer"
       },
       {
         "@type": "Person",
@@ -72,22 +82,40 @@
         "familyName": "Ponnam",
         "alternateName": ["Yash55-max", "Ponnam Yashwanth"],
         "jobTitle": "DevOps & AI Systems Engineer",
-        "description": "DevOps & AI Systems Engineer specializing in AWS EKS Kubernetes infrastructure, Terraform IaC, automated GitOps CI/CD pipelines, and Linux hardware control tooling.",
+        "description": "DevOps & AI Systems Engineer based in Andhra Pradesh, India, specializing in AWS EKS Kubernetes infrastructure, Terraform IaC, automated GitOps CI/CD pipelines, and production LLM/AI systems.",
         "url": "https://yashwanthponnam.is-a.dev/",
-        "image": "https://yashwanthponnam.is-a.dev/assets/portrait-headshot.jpg",
+        "image": { "@id": "https://yashwanthponnam.is-a.dev/#headshot" },
         "email": "mailto:yashwanthponnam55@gmail.com",
         "address": {
           "@type": "PostalAddress",
+          "addressLocality": "Kakinada",
           "addressRegion": "Andhra Pradesh",
           "addressCountry": "IN"
         },
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Kakinada, Andhra Pradesh, India"
+        },
         "alumniOf": {
           "@type": "CollegeOrUniversity",
-          "name": "Kakinada Institute of Engineering and Technology"
+          "name": "Kakinada Institute of Engineering and Technology",
+          "sameAs": "https://www.linkedin.com/school/kakinada-institute-of-engineering-and-technology"
         },
+        "award": [
+          "Code Vipassana Season 13 Top 10 Developer — Google Developers Group Cloud Kochi (2026)",
+          "Code Vipassana Season 14 Top 40 Developer — Google Developers Group Cloud Kochi (2026)",
+          "NXT WAVE Gen AI Buildathon (2025)"
+        ],
+        "hasCredential": [
+          "Anthropic Claude Code in Action",
+          "Oracle OCI Data Science Professional",
+          "AWS Academy Graduate – Generative AI Foundations",
+          "Intel AI Aware Badge – AI For All"
+        ],
         "sameAs": [
           "https://github.com/Yash55-max",
           "https://www.linkedin.com/in/yashwanth-ponnam/",
+          "https://www.instagram.com/yashwanth._.ponnam/",
           "https://www.instagram.com/_.unfav_.yash/",
           "https://microsoftedge.microsoft.com/addons/detail/bugshot-%E2%80%94-screenshot-to-b/lnbigkmakadfhlnboifiapodmabfplmb"
         ],
@@ -3001,10 +3029,10 @@
         <!-- Left Column (row-span-2): Bottom-aligned Circular Avatar + Ø160 DiameterDimension -->
         <div class="profile-avatar-col">
           <div class="avatar-shell-rail screen-line-top">
-            <div class="avatar-box" id="heroAvatarBox" role="button" tabindex="0" title="Click to switch portrait" aria-label="Profile portrait — alternates automatically or click to toggle">
+            <div class="avatar-box" id="heroAvatarBox" role="button" tabindex="0" title="Click to switch portrait" aria-label="Yashwanth Ponnam - DevOps and AI Systems Engineer — click to switch portrait">
               <picture style="display:contents;">
                 <source srcset="assets/hero-avatar-duo-160.webp 1x, assets/hero-avatar-duo.webp 2x" type="image/webp">
-                <img class="avatar-slide is-active" src="assets/hero-avatar-duo.jpg" alt="" width="160" height="160" fetchpriority="high" decoding="sync">
+                <img class="avatar-slide is-active" src="assets/hero-avatar-duo.jpg" alt="Yashwanth Ponnam - DevOps and AI Systems Engineer" width="160" height="160" fetchpriority="high" decoding="sync">
               </picture>
               <picture style="display:contents;">
                 <source srcset="assets/hero-avatar-solo-160.webp 1x, assets/hero-avatar-solo.webp 2x" type="image/webp">
@@ -3201,8 +3229,9 @@
 
         <div class="panel-content">
           <ul class="about-list">
-            <li>I'm <strong>Yashwanth Ponnam</strong>, a <strong>DevOps &amp; AI Systems Engineer</strong> architecting Kubernetes platforms on AWS EKS, modular Terraform IaC, declarative GitOps pipelines, and native Linux systems tooling.</li>
-            <li>Built <a href="#project-llm-devops" class="open-drawer-link" data-folder-id="llm-devops">llm-devops</a> (AWS EKS + Ollama + Prometheus), <a href="#project-bugshot" class="open-drawer-link" data-folder-id="bugshot">BugShot</a> (published Manifest V3 Edge &amp; Chrome extension), <a href="#project-thermals" class="open-drawer-link" data-folder-id="thermals">thermals</a> (Linux hwmon thermal control center), <a href="#project-clearledger" class="open-drawer-link" data-folder-id="clearledger">ClearLedger</a>, and <a href="#project-rag-api" class="open-drawer-link" data-folder-id="rag-api">rag-api</a>.</li>
+            <li>I'm <strong>Yashwanth Ponnam</strong> (<code>Yash55-max</code>), a <strong>DevOps &amp; AI Systems Engineer</strong> based in Kakinada, Andhra Pradesh, India (B.Tech CSE – Data Science at <strong>Kakinada Institute of Engineering and Technology</strong>, 8.1/10 CGPA).</li>
+            <li>Specializing in production Kubernetes platforms on AWS EKS, modular Terraform IaC, declarative ArgoCD GitOps CI/CD pipelines, native Linux <code>hwmon</code> tooling, and local/agentic LLM pipelines.</li>
+            <li>Built <a href="#project-llm-devops" class="open-drawer-link" data-folder-id="llm-devops">llm-devops</a>, <a href="#project-bugshot" class="open-drawer-link" data-folder-id="bugshot">BugShot</a> (published Microsoft Edge &amp; Chrome extension), <a href="#project-thermals" class="open-drawer-link" data-folder-id="thermals">thermals</a>, <a href="#project-clearledger" class="open-drawer-link" data-folder-id="clearledger">ClearLedger</a>, and <a href="#project-rag-api" class="open-drawer-link" data-folder-id="rag-api">rag-api</a>; ranked Top 10 &amp; Top 40 Developer at Google Developers Group Cloud Kochi (Code Vipassana Seasons 13 &amp; 14).</li>
           </ul>
         </div>
 
