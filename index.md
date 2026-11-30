@@ -3,7 +3,7 @@
 **Role:** DevOps & AI Systems Engineer  
 **Location:** Andhra Pradesh, India (IST / UTC+05:30)  
 **Email:** yashwanthponnam55@gmail.com  
-**Website:** https://yashwanthponnam.dpdns.org/  
+**Website:** https://yashwanthponnam.is-a.dev/  
 **GitHub:** https://github.com/Yash55-max  
 **LinkedIn:** https://www.linkedin.com/in/yashwanth-ponnam/  
 **Resume:** [View PDF](https://drive.google.com/file/d/1w-zXIcoHuloWUqF7s9AlmwfiL5UpvaQD/view?usp=sharing) | [Download PDF](https://drive.google.com/uc?export=download&id=1w-zXIcoHuloWUqF7s9AlmwfiL5UpvaQD)  

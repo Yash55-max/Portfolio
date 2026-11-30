@@ -2,7 +2,7 @@
 
 > DevOps & AI Systems Engineer — Kubernetes (AWS EKS), Terraform IaC, automated GitOps CI/CD, and autonomous LLM systems.
 
-Canonical URL: https://yashwanthponnam.dpdns.org/
+Canonical URL: https://yashwanthponnam.is-a.dev/
 Contact: yashwanthponnam55@gmail.com
 GitHub: https://github.com/Yash55-max
 LinkedIn: https://www.linkedin.com/in/yashwanth-ponnam/
@@ -10,10 +10,10 @@ Resume (View): https://drive.google.com/file/d/1w-zXIcoHuloWUqF7s9AlmwfiL5UpvaQD
 Resume (Download): https://drive.google.com/uc?export=download&id=1w-zXIcoHuloWUqF7s9AlmwfiL5UpvaQD
 
 ## Key Pages
-- [Home & Engineering Portfolio](https://yashwanthponnam.dpdns.org/)
-- [Markdown Profile Summary](https://yashwanthponnam.dpdns.org/index.md)
-- [Freelance & Consulting](https://yashwanthponnam.dpdns.org/freelance.html)
-- [Privacy Policy](https://yashwanthponnam.dpdns.org/privacy.html)
+- [Home & Engineering Portfolio](https://yashwanthponnam.is-a.dev/)
+- [Markdown Profile Summary](https://yashwanthponnam.is-a.dev/index.md)
+- [Freelance & Consulting](https://yashwanthponnam.is-a.dev/freelance.html)
+- [Privacy Policy](https://yashwanthponnam.is-a.dev/privacy.html)
 
 ## Flagship Systems
 - **llm-devops** (`https://github.com/Yash55-max/llm-devops`): Self-serve LLM inference platform on Kubernetes (local kind to AWS EKS v1.35, `ap-south-1a/1b`), modular Terraform (`10.0.0.0/16`), Ollama (`qwen2.5:0.5b`) + FastAPI behind an AWS Classic Load Balancer, OIDC `ebs-csi-irsa`, GitHub Actions (`ruff`/`pytest`/GHCR), ArgoCD GitOps, and kube-prometheus-stack Alertmanager fault-injection observability.
