@@ -148,9 +148,6 @@
       const savedTheme = localStorage.getItem('theme') || 'dark';
       document.documentElement.setAttribute('data-theme', savedTheme);
       document.documentElement.classList.toggle('dark', savedTheme === 'dark');
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('intro-active');
-      }
     } catch (_) {}
   </script>
 
@@ -2739,16 +2736,17 @@
       border-top: 1px solid var(--line);
     }
 
-    html.intro-active,
-    html.intro-active body {
-      overflow: hidden;
-    }
-
     #introLoader {
       position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: #000000;
+      left: 16px;
+      bottom: 16px;
+      z-index: 60;
+      width: 82px;
+      height: 82px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: color-mix(in oklab, var(--surface) 92%, transparent);
+      backdrop-filter: blur(8px);
       display: grid;
       place-items: center;
       opacity: 1;
@@ -2756,14 +2754,10 @@
       transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    html[data-theme="light"] #introLoader {
-      background: #fafafa;
-    }
-
     #introLoader.is-exiting {
       opacity: 0;
       visibility: hidden;
-      transform: scale(1.02);
+      transform: translateY(8px) scale(0.95);
       pointer-events: none;
     }
 
@@ -2773,14 +2767,15 @@
 
     .intro-stage {
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
+      width: 100%;
+      height: 100%;
     }
 
     .intro-iso-canvas {
-      width: 220px;
-      height: 210px;
+      width: 72px;
+      height: 68px;
       display: block;
       cursor: pointer;
     }
@@ -2798,36 +2793,29 @@
     }
 
     .intro-skip-btn {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      min-height: 36px;
-      padding: 0 14px;
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 18px;
+      height: 18px;
+      padding: 0;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(24, 24, 27, 0.72);
-      color: #a1a1aa;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--muted-foreground);
       font-family: var(--font-mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.04em;
+      font-size: 0.65rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      transition: color 0.18s ease, border-color 0.18s ease;
     }
 
     .intro-skip-btn:hover {
-      color: #fafafa;
-      border-color: rgba(255, 255, 255, 0.32);
-    }
-
-    html[data-theme="light"] .intro-skip-btn {
-      border-color: rgba(0, 0, 0, 0.14);
-      background: rgba(244, 244, 245, 0.85);
-      color: #52525b;
-    }
-
-    html[data-theme="light"] .intro-skip-btn:hover {
-      color: #09090b;
-      border-color: rgba(0, 0, 0, 0.3);
+      color: var(--foreground);
+      border-color: var(--ring);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2842,12 +2830,12 @@
 </head>
 <body>
 
-  <!-- 0. ISOMETRIC 4-BLOCK INTRO LOADER (Reveals portfolio after choreographed morph) -->
-  <div id="introLoader" role="dialog" aria-label="Loading Yashwanth Ponnam portfolio">
+  <!-- 0. ISOMETRIC 4-BLOCK INTRO BADGE (Non-blocking corner animation so page content & crawlers render immediately) -->
+  <div id="introLoader" aria-hidden="true">
     <div class="intro-stage">
-      <canvas id="introIsoCanvas" class="intro-iso-canvas" width="220" height="210" aria-hidden="true"></canvas>
+      <canvas id="introIsoCanvas" class="intro-iso-canvas" width="72" height="68" aria-hidden="true"></canvas>
     </div>
-    <button id="introSkipBtn" type="button" class="intro-skip-btn" aria-label="Skip intro animation">Skip &rarr;</button>
+    <button id="introSkipBtn" type="button" class="intro-skip-btn" aria-label="Dismiss intro animation" tabindex="-1">&times;</button>
   </div>
 
   <!-- 1. STICKY TOP SITE HEADER (chanhdai.com pattern) -->
@@ -6714,14 +6702,14 @@
       });
 
       const dpr = Math.min(2, window.devicePixelRatio || 1);
-      isoCanvas.width = 220 * dpr;
-      isoCanvas.height = 210 * dpr;
+      isoCanvas.width = 72 * dpr;
+      isoCanvas.height = 68 * dpr;
 
-      const S = 21;
+      const S = 7.4;
       const COS30 = 0.8660254;
       const SIN30 = 0.5;
-      const OX = 110;
-      const OY = 82;
+      const OX = 36;
+      const OY = 27;
 
       function proj(x, y, z, yOffset = 0) {
         return [
@@ -6791,9 +6779,9 @@
         cubes.sort((p, q) => p.depth - q.depth);
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, 220, 210);
+        ctx.clearRect(0, 0, 72, 68);
 
-        const sy = 54;
+        const sy = 19;
         for (let i = 0; i < 4; i++) {
           const c = cubes[i];
           const x0 = c.x - 0.5, x1 = c.x + 0.5;
